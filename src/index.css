@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom scrollbar matching editorial beige/charcoal aesthetic */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-track, #fdfbf7);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-thumb, rgba(26, 26, 26, 0.2));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bg-thumb-hover, rgba(26, 26, 26, 0.4));
+}
+
+/* Interactive Color Ambient Spheres resembling ADKO high end systems */
+@keyframes float-ambient {
+  0% {
+    transform: translateY(0px) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-25px) scale(1.15) rotate(180deg);
+  }
+  100% {
+    transform: translateY(0px) scale(1) rotate(360deg);
+  }
+}
+
+@keyframes float-ambient-delayed {
+  0% {
+    transform: translateY(0px) scale(1) rotate(360deg);
+  }
+  50% {
+    transform: translateY(30px) scale(0.9) rotate(180deg);
+  }
+  100% {
+    transform: translateY(0px) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes pulse-neon {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(201, 155, 99, 0.25), 0 0 30px rgba(201, 155, 99, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(201, 155, 99, 0.5), 0 0 50px rgba(201, 155, 99, 0.2);
+  }
+}
+
+.animate-float-1 {
+  animation: float-ambient 18s infinite ease-in-out;
+}
+
+.animate-float-2 {
+  animation: float-ambient-delayed 22s infinite ease-in-out;
+}
+
+.glow-active {
+  animation: pulse-neon 4s infinite ease-in-out;
+}
+
+/* Glassmorphic elements for premium aesthetic */
+.glass-panel {
+  background: rgba(18, 20, 24, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-light {
+  background: rgba(253, 251, 247, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Custom styling variables based on active modes */
+:root {
+  --bg-track: #fdfbf7;
+  --bg-thumb: rgba(26, 26, 26, 0.2);
+  --bg-thumb-hover: rgba(26, 26, 26, 0.4);
+}
+
+.dark-mode-roots {
+  --bg-track: #0c0d0f;
+  --bg-thumb: rgba(255, 255, 255, 0.15);
+  --bg-thumb-hover: rgba(255, 255, 255, 0.3);
+}
+
+/* Range input colored sliders */
+.premium-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+}
+
+.premium-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #c99b63;
+  cursor: pointer;
+  box-shadow: 0 0 8px #c99b63;
+  transition: transform 0.2s;
+}
+
+.premium-range::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+

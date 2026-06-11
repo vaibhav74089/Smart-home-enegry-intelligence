@@ -1,0 +1,8 @@
+{
+  "name": "Appliance Energy Prediction Journal",
+  "description": "An elegant editorial-themed smart home appliances energy consumption predictor and what-if simulation dashboard trained on the KAG energydata dataset.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
